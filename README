@@ -1,0 +1,36 @@
+# Quadro Acadêmico
+
+Gerenciador de tarefas estilo Kanban para projetos acadêmicos, desenvolvido como parte da disciplina **Desenvolvimento Frontend 2026.2**.
+
+## 🚀 Funcionalidades e Aprendizados
+
+Este projeto foi construído aplicando as melhores práticas e conceitos abordados ao longo do semestre:
+
+* **Semântica e Acessibilidade (Aula 02):** Uso estruturado de formulários com `<fieldset>` e `<legend>`, botões nativos para navegação por teclado e regiões vivas (`aria-live="polite"`) para mapeamento de atualizações em leitores de tela.
+* **Estilização e Cascata (Aula 03):** Paleta de cores moderna baseada em OKLCH, categorização visual de status e polimento de UI (sombras, bordas e transições suaves).
+* **Responsividade Fluida (Aula 04):** Layout construído com CSS Grid utilizando `repeat(auto-fit, minmax(...))` para adaptação automática de telas, dispensando media queries, além de proteção contra vazamento de texto.
+* **Manipulação de DOM e Eventos (Aula 05):** Criação segura de nós via `createElement` para evitar injeção de código, atualização performática da árvore com `replaceChildren` e uso de Delegação de Eventos no elemento ancestral.
+* **Consumo de Dados Assíncrono (Aula 06):** Integração via Fetch API com arquivo JSON, incluindo tratamento de protocolo HTTP e gerenciamento visual completo dos quatro estados da aplicação (Carregando, Sucesso, Vazio e Erro).
+
+## 🛠️ Tecnologias Utilizadas
+
+* HTML5
+* CSS3 (Variáveis, Grid, Flexbox)
+* JavaScript (ES6, ESModules, Async/Await)
+
+## ⚙️ Como executar o projeto
+
+Por utilizar a Fetch API e módulos JavaScript (`type="module"`), o projeto exige um servidor local para evitar bloqueios de CORS do navegador.
+
+1. Clone o repositório para sua máquina.
+2. Certifique-se de que o arquivo `dados.json` está na raiz do projeto, junto ao `index.html`.
+3. Inicie um servidor local na pasta raiz. Exemplos de como fazer isso:
+   * **Extensão Live Server** (VS Code): Clique com o botão direito no `index.html` e selecione *Open with Live Server*.
+   * **Node.js**: Abra o terminal e execute `npx serve .`
+   * **Python**: Abra o terminal e execute `python -m http.server` (ou `python3`).
+4. Acesse o endereço local gerado pelo servidor no seu navegador (ex: `http://localhost:3000`).
+
+---
+**Autor:** Durval Alves  
+**Disciplina:** Desenvolvimento Frontend — 2026.2  
+**Professora:** Marianne Lacerda Dutra Theodoro
