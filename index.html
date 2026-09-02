@@ -2,9 +2,11 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8">
+    <!-- Meta tag obrigatória para desativar viewport virtual em mobile -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quadro Acadêmico — Gerenciador de tarefas</title>
     <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
   </head>
   <body>
     <header>
@@ -15,169 +17,45 @@
     <main>
       <section aria-labelledby="titulo-filtros">
         <h2 id="titulo-filtros">Busca e filtros</h2>
-
         <form>
-          <p>
-            <label for="busca">Buscar pelo título da tarefa</label>
-            <input type="search" id="busca" name="busca">
-          </p>
-
+          <!-- Agrupamento e associação semântica de formulários -->
           <fieldset>
-            <legend>Filtrar por status</legend>
-
-            <input type="radio" id="status-todos" name="status" value="todos" checked>
-            <label for="status-todos">Todos</label>
-
-            <input type="radio" id="status-a-fazer" name="status" value="a-fazer">
-            <label for="status-a-fazer">A fazer</label>
-
-            <input type="radio" id="status-em-andamento" name="status" value="em-andamento">
-            <label for="status-em-andamento">Em andamento</label>
-
-            <input type="radio" id="status-em-revisao" name="status" value="em-revisao">
-            <label for="status-em-revisao">Em revisão</label>
-
-            <input type="radio" id="status-concluida" name="status" value="concluida">
-            <label for="status-concluida">Concluída</label>
+            <legend>Filtros do Quadro</legend>
+            <div>
+              <label for="busca-tarefa">Buscar tarefa:</label>
+              <input type="text" id="busca-tarefa" name="busca">
+            </div>
           </fieldset>
-
-          <fieldset>
-            <legend>Filtrar por prioridade</legend>
-
-            <input type="radio" id="prioridade-todas" name="prioridade" value="todas" checked>
-            <label for="prioridade-todas">Todas</label>
-
-            <input type="radio" id="prioridade-baixa" name="prioridade" value="baixa">
-            <label for="prioridade-baixa">Baixa</label>
-
-            <input type="radio" id="prioridade-media" name="prioridade" value="media">
-            <label for="prioridade-media">Média</label>
-
-            <input type="radio" id="prioridade-alta" name="prioridade" value="alta">
-            <label for="prioridade-alta">Alta</label>
-          </fieldset>
-
-          <div class="acoes-filtros">
-            <button type="submit">Aplicar filtros</button>
-            <button type="reset">Limpar filtros</button>
-          </div>
         </form>
       </section>
 
       <section aria-labelledby="titulo-quadro">
         <h2 id="titulo-quadro">Quadro de tarefas</h2>
+        
+        <!-- Região viva para acessibilidade de atualizações assíncronas -->
+        <p data-estado role="status" aria-live="polite"></p>
 
-        <section class="coluna-status coluna-a-fazer" aria-labelledby="titulo-a-fazer">
-          <h3 id="titulo-a-fazer">A fazer</h3>
-          <ul class="lista-tarefas">
-            <li>
-              <article>
-                <div class="cabecalho-cartao">
-                  <h4>Pesquisar referências de acessibilidade para interfaces acadêmicas</h4>
-                  <p class="prioridade">Alta</p>
-                </div>
-                <p><strong>Projeto:</strong> Portal da universidade</p>
-                <p><strong>Responsável:</strong> Durval Alves</p>
-                <p class="prazo"><strong>Prazo:</strong> <time datetime="2026-08-28">28/08/2026</time></p>
-              </article>
-            </li>
-            <li>
-              <article>
-                <div class="cabecalho-cartao">
-                  <h4>Organizar bibliografia do artigo</h4>
-                  <p class="prioridade">Média</p>
-                </div>
-                <p><strong>Projeto:</strong> Metodologia científica</p>
-                <p><strong>Responsável:</strong> Camila Rocha</p>
-                <p class="prazo"><strong>Prazo:</strong> <time datetime="2026-09-02">02/09/2026</time></p>
-              </article>
-            </li>
-          </ul>
-        </section>
+        <div class="quadro-kanban" data-quadro>
+          <section class="coluna-status coluna-a-fazer" aria-labelledby="titulo-a-fazer">
+            <h3 id="titulo-a-fazer">A fazer</h3>
+            <ul class="lista-tarefas" data-lista-status="a-fazer"></ul>
+          </section>
 
-        <section class="coluna-status coluna-em-andamento" aria-labelledby="titulo-em-andamento">
-          <h3 id="titulo-em-andamento">Em andamento</h3>
-          <ul class="lista-tarefas">
-            <li>
-              <article>
-                <div class="cabecalho-cartao">
-                  <h4>Criar estrutura semântica da página</h4>
-                  <p class="prioridade">Alta</p>
-                </div>
-                <p><strong>Projeto:</strong> Quadro acadêmico</p>
-                <p><strong>Responsável:</strong> Durval Alves</p>
-                <p class="prazo"><strong>Prazo:</strong> <time datetime="2026-08-26">26/08/2026</time></p>
-              </article>
-            </li>
-            <li>
-              <article>
-                <div class="cabecalho-cartao">
-                  <h4>Escrever introdução do relatório</h4>
-                  <p class="prioridade">Baixa</p>
-                </div>
-                <p><strong>Projeto:</strong> Pesquisa de usabilidade</p>
-                <p><strong>Responsável:</strong> Rafael Lima</p>
-                <p class="prazo"><strong>Prazo:</strong> <time datetime="2026-09-05">05/09/2026</time></p>
-              </article>
-            </li>
-          </ul>
-        </section>
+          <section class="coluna-status coluna-em-andamento" aria-labelledby="titulo-em-andamento">
+            <h3 id="titulo-em-andamento">Em andamento</h3>
+            <ul class="lista-tarefas" data-lista-status="em-andamento"></ul>
+          </section>
 
-        <section class="coluna-status coluna-em-revisao" aria-labelledby="titulo-em-revisao">
-          <h3 id="titulo-em-revisao">Em revisão</h3>
-          <ul class="lista-tarefas">
-            <li>
-              <article>
-                <div class="cabecalho-cartao">
-                  <h4>Revisar roteiro da apresentação</h4>
-                  <p class="prioridade">Média</p>
-                </div>
-                <p><strong>Projeto:</strong> Seminário de frontend</p>
-                <p><strong>Responsável:</strong> Júlia Martins</p>
-                <p class="prazo"><strong>Prazo:</strong> <time datetime="2026-08-30">30/08/2026</time></p>
-              </article>
-            </li>
-            <li>
-              <article>
-                <div class="cabecalho-cartao">
-                  <h4>Validar formulário da pesquisa</h4>
-                  <p class="prioridade">Alta</p>
-                </div>
-                <p><strong>Projeto:</strong> Pesquisa de usabilidade</p>
-                <p><strong>Responsável:</strong> Rafael Lima</p>
-                <p class="prazo"><strong>Prazo:</strong> <time datetime="2026-08-27">27/08/2026</time></p>
-              </article>
-            </li>
-          </ul>
-        </section>
+          <section class="coluna-status coluna-em-revisao" aria-labelledby="titulo-em-revisao">
+            <h3 id="titulo-em-revisao">Em revisão</h3>
+            <ul class="lista-tarefas" data-lista-status="em-revisao"></ul>
+          </section>
 
-        <section class="coluna-status coluna-concluida" aria-labelledby="titulo-concluida">
-          <h3 id="titulo-concluida">Concluída</h3>
-          <ul class="lista-tarefas">
-            <li>
-              <article>
-                <div class="cabecalho-cartao">
-                  <h4>Definir tema do projeto</h4>
-                  <p class="prioridade">Média</p>
-                </div>
-                <p><strong>Projeto:</strong> Quadro acadêmico</p>
-                <p><strong>Responsável:</strong> Durval Alves</p>
-                <p class="prazo"><strong>Prazo:</strong> <time datetime="2026-08-20">20/08/2026</time></p>
-              </article>
-            </li>
-            <li>
-              <article>
-                <div class="cabecalho-cartao">
-                  <h4>Criar repositório da disciplina</h4>
-                  <p class="prioridade">Baixa</p>
-                </div>
-                <p><strong>Projeto:</strong> Quadro acadêmico</p>
-                <p><strong>Responsável:</strong> Durval Alves</p>
-                <p class="prazo"><strong>Prazo:</strong> <time datetime="2026-08-18">18/08/2026</time></p>
-              </article>
-            </li>
-          </ul>
-        </section>
+          <section class="coluna-status coluna-concluida" aria-labelledby="titulo-concluida">
+            <h3 id="titulo-concluida">Concluída</h3>
+            <ul class="lista-tarefas" data-lista-status="concluida"></ul>
+          </section>
+        </div>
       </section>
     </main>
 
