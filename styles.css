@@ -1,216 +1,306 @@
 :root {
-  /* --- Paleta de Cores Profissional (Baseada na Aula 03 - OKLCH) --- */
-  --fundo: oklch(98% 0.005 250);
-  --superficie: oklch(100% 0 0);
-  --borda: oklch(90% 0.01 250);
-  --texto: oklch(25% 0.02 250);
-  --texto-suave: oklch(50% 0.02 250);
-  --primaria: oklch(65% 0.15 250); /* Azul Principal */
-
-  /* --- Cores de Status Derivadas (Aula 03) --- */
-  --matiz-a-fazer: 20;    /* Laranja */
-  --matiz-andamento: 200; /* Azul */
-  --matiz-revisao: 300;   /* Roxo */
-  --matiz-concluida: 140; /* Verde */
-
-  --status-a-fazer: oklch(70% 0.15 var(--matiz-a-fazer));
-  --status-andamento: oklch(70% 0.15 var(--matiz-andamento));
-  --status-revisao: oklch(70% 0.15 var(--matiz-revisao));
-  --status-concluida: oklch(70% 0.15 var(--matiz-concluida));
-
-  /* --- Raios e Sombras (Polimento Visual da Aula 03) --- */
-  --raio-grande: 16px;
-  --raio-medio: 12px;
-  --raio-pequeno: 8px;
-  /* Sombra suave para dar profundidade aos cards */
-  --sombra-card: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1);
-
-  /* --- Variáveis de Espaçamento Consistentes --- */
-  --espaco-1: 0.5rem;   /* 8px */
-  --espaco-2: 1rem;     /* 16px */
-  --espaco-3: 1.5rem;   /* 24px */
-  --espaco-4: 2rem;     /* 32px */
+  --cor-fundo: oklch(97% 0.01 250);
+  --cor-superficie: oklch(100% 0 0);
+  --cor-texto: oklch(25% 0.02 250);
+  --cor-texto-suave: oklch(42% 0.02 250);
+  --cor-borda: oklch(84% 0.02 250);
+  --cor-primaria: oklch(45% 0.17 255);
+  --cor-foco: oklch(52% 0.18 55);
+  --cor-a-fazer: oklch(52% 0.14 45);
+  --cor-em-andamento: oklch(48% 0.16 255);
+  --cor-em-revisao: oklch(48% 0.16 310);
+  --cor-concluida: oklch(45% 0.13 145);
+  --espaco-1: 0.5rem;
+  --espaco-2: 1rem;
+  --espaco-3: 1.5rem;
+  --espaco-4: 2rem;
+  --raio-pequeno: 0.5rem;
+  --raio-medio: 0.75rem;
+  --raio-grande: 1rem;
+  --sombra-cartao: 0 0.125rem 0.5rem oklch(25% 0.02 250 / 0.1);
 }
 
-/* --- Reset e Estilos Globais (Aula 03) --- */
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  color: var(--texto);
-  background-color: var(--fundo);
+  margin: 0;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  font-family: "Segoe UI", system-ui, sans-serif;
   line-height: 1.5;
 }
 
-/* --- Header e Footer Polidos --- */
 header,
 footer {
-  background-color: var(--superficie);
-  border-bottom: 1px solid var(--borda);
   padding: var(--espaco-3) var(--espaco-2);
+  background-color: var(--cor-superficie);
   text-align: center;
 }
 
-footer {
-  border-top: 1px solid var(--borda);
-  border-bottom: 0;
-  margin-top: var(--espaco-4);
-  color: var(--texto-suave);
-  font-size: 0.9rem;
+header {
+  border-bottom: 0.0625rem solid var(--cor-borda);
 }
 
 header h1 {
-  /* Clamp para tipografia responsiva (Aula 04) */
-  font-size: clamp(1.5rem, 5vw, 2.2rem); 
-  color: var(--primaria);
-  font-weight: 800;
-  margin-bottom: var(--espaco-1);
+  margin: 0 0 var(--espaco-1);
+  color: var(--cor-primaria);
+  font-size: clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
+  overflow-wrap: break-word;
 }
 
-header p {
-  color: var(--texto-suave);
-  font-size: 1.1rem;
+header p,
+footer p {
+  margin: 0;
+  color: var(--cor-texto-suave);
 }
 
-/* --- Main Layout --- */
 main {
-  max-width: 1300px;
+  display: flex;
+  width: min(100%, 90rem);
   margin: 0 auto;
   padding: var(--espaco-3) var(--espaco-2);
-  display: flex;
   flex-direction: column;
   gap: var(--espaco-4);
 }
 
-/* --- Seção de Filtros (Simples) --- */
-fieldset {
-  border: 1px solid var(--borda);
-  border-radius: var(--raio-pequeno);
+main > section {
+  min-width: 0;
+}
+
+h2 {
+  margin: 0 0 var(--espaco-2);
+  font-size: 1.5rem;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+form {
+  display: grid;
+  min-width: 0;
   padding: var(--espaco-2);
-  background-color: var(--superficie);
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: var(--espaco-2);
+  border: 0.0625rem solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+}
+
+.campo-busca {
+  margin: 0;
+}
+
+.campo-busca label,
+legend {
+  font-weight: 700;
+}
+
+input[type="search"] {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: var(--espaco-1);
+  padding: var(--espaco-1);
+  border: 0.0625rem solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  color: var(--cor-texto);
+  background-color: var(--cor-superficie);
+  font: inherit;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: var(--espaco-1) var(--espaco-2) var(--espaco-2);
+  border: 0.0625rem solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
 }
 
 legend {
   padding: 0 var(--espaco-1);
-  color: var(--texto-suave);
-  font-weight: 600;
 }
 
-/* --- Layout Kanban Refatorado (Grid Fluido da Aula 04) --- */
-.quadro-kanban {
+.grupo-opcoes {
   display: grid;
-  /*repeat(auto-fit) cria colunas automáticas sem media queries */
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--espaco-3);
-  align-items: start;
-}
-
-/* --- Estilização das Colunas --- */
-.coluna-status {
-  background-color: var(--superficie);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio-grande);
-  padding: var(--espaco-2);
-  /* Borda superior colorida baseada no status (Aula 03) */
-  border-top: 5px solid var(--cor-status);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-}
-
-/* Atribuição das cores de status (Aula 03) */
-.coluna-a-fazer { --cor-status: var(--status-a-fazer); }
-.coluna-em-andamento { --cor-status: var(--status-andamento); }
-.coluna-em-revisao { --cor-status: var(--status-revisao); }
-.coluna-concluida { --cor-status: var(--status-concluida); }
-
-.coluna-status h3 {
-  margin-bottom: var(--espaco-2);
-  font-size: 1.1rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--cor-status);
-  display: flex;
-  justify-content: space-between;
+  grid-template-columns: auto 1fr;
+  gap: var(--espaco-1);
   align-items: center;
 }
 
-/* --- Lista e Cards Refatorados (Polimento Visual da Aula 03) --- */
-.lista-tarefas {
-  list-style: none;
-  /* Flexbox vertical para a pilha de cards (Aula 04) */
+input[type="radio"] {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+}
+
+.grupo-opcoes label {
+  min-height: 1.5rem;
+}
+
+.quadro-kanban {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: var(--espaco-3);
+  align-items: stretch;
+}
+
+.coluna-status {
+  --cor-status: var(--cor-borda);
   display: flex;
+  min-width: 0;
+  padding: var(--espaco-2);
   flex-direction: column;
   gap: var(--espaco-2);
+  border: 0.0625rem solid var(--cor-borda);
+  border-top: 0.375rem solid var(--cor-status);
+  border-radius: var(--raio-grande);
+  background-color: var(--cor-superficie);
+}
+
+.coluna-a-fazer {
+  --cor-status: var(--cor-a-fazer);
+}
+
+.coluna-em-andamento {
+  --cor-status: var(--cor-em-andamento);
+}
+
+.coluna-em-revisao {
+  --cor-status: var(--cor-em-revisao);
+}
+
+.coluna-concluida {
+  --cor-status: var(--cor-concluida);
+}
+
+.lista-tarefas {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  list-style: none;
 }
 
 .lista-tarefas > li {
-  /* min-width: 0 impede estouro de conteúdo no grid/flex (Aula 04) */
-  min-width: 0; 
-  background-color: var(--superficie);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio-medio);
-  padding: var(--espaco-2);
-  box-shadow: var(--sombra-card);
-  /* Transição suave para efeitos de hover */
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  min-width: 0;
 }
 
-/* Efeito de hover nos cards para feedback visual (Aula 03) */
-.lista-tarefas > li:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-}
-
-/* Tipografia dentro do card */
-.lista-tarefas li h4 {
-  margin-bottom: var(--espaco-1);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--texto);
-}
-
-.lista-tarefas li p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--texto-suave);
-}
-
-/* --- Botão "Ver detalhes" Estilizado (Aula 03) --- */
-.btn-detalhes {
-  margin-top: var(--espaco-medio);
+.cartao {
+  display: flex;
+  min-width: 0;
   width: 100%;
-  /* Cores derivadas da primaria com transparência */
-  background-color: oklch(from var(--primaria) l c h / 0.05);
-  color: var(--primaria);
-  border: 1px solid oklch(from var(--primaria) l c h / 0.15);
+  padding: var(--espaco-2);
+  flex-direction: column;
+  border: 0.0625rem solid var(--cor-borda);
+  border-left: 0.25rem solid var(--cor-status);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+  box-shadow: var(--sombra-cartao);
+}
+
+.cabecalho-cartao {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: var(--espaco-1);
+}
+
+.cabecalho-cartao h4 {
+  min-width: 0;
+  margin: 0 0 var(--espaco-2);
+  flex: 1 1 auto;
+  overflow: hidden;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prioridade {
+  margin: 0;
+  padding: 0.125rem var(--espaco-1);
+  flex: 0 0 auto;
+  border: 0.0625rem solid currentColor;
   border-radius: var(--raio-pequeno);
-  padding: var(--espaco-1) var(--espaco-2);
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.prioridade-baixa {
+  color: var(--cor-concluida);
+}
+
+.prioridade-media {
+  color: var(--cor-a-fazer);
+}
+
+.prioridade-alta {
+  color: var(--cor-em-revisao);
+}
+
+.cartao > p {
+  margin: 0;
+  color: var(--cor-texto-suave);
   font-size: 0.9rem;
+}
+
+.cartao > .prazo {
+  margin-top: auto;
+  padding-top: var(--espaco-2);
+}
+
+.btn-detalhes {
+  min-width: 1.5rem;
+  min-height: 2.75rem;
+  margin-top: var(--espaco-2);
+  padding: var(--espaco-1) var(--espaco-2);
+  border: 0.0625rem solid var(--cor-primaria);
+  border-radius: var(--raio-pequeno);
+  color: var(--cor-superficie);
+  background-color: var(--cor-primaria);
+  font: inherit;
+  font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-detalhes:hover {
-  background-color: oklch(from var(--primaria) l c h / 0.1);
-  border-color: var(--primaria);
+  filter: brightness(0.9);
 }
 
-/* --- Estilos do Painel de Estado (ARIA live region) --- */
+:focus-visible {
+  outline: 0.1875rem solid var(--cor-foco);
+  outline-offset: 0.1875rem;
+}
+
+[data-estado] {
+  margin: 0 0 var(--espaco-2);
+  padding: var(--espaco-2);
+  border: 0.0625rem solid var(--cor-borda);
+  border-left: 0.25rem solid var(--cor-primaria);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+  font-weight: 700;
+}
+
 [data-estado]:empty {
   display: none;
 }
 
-[data-estado] {
-  padding: var(--espaco-medio);
-  margin-bottom: var(--espaco-grande);
-  background-color: var(--superficie);
-  border: 1px solid var(--borda);
-  border-left: 4px solid var(--primaria);
-  border-radius: var(--raio-medio);
-  font-weight: 600;
+.coluna-vazia {
+  color: var(--cor-texto-suave);
+}
+
+footer {
+  margin-top: var(--espaco-4);
+  border-top: 0.0625rem solid var(--cor-borda);
 }

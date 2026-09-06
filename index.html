@@ -2,7 +2,6 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8">
-    <!-- Meta tag obrigatória para desativar viewport virtual em mobile -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quadro Acadêmico — Gerenciador de tarefas</title>
     <link rel="stylesheet" href="styles.css">
@@ -18,12 +17,38 @@
       <section aria-labelledby="titulo-filtros">
         <h2 id="titulo-filtros">Busca e filtros</h2>
         <form>
-          <!-- Agrupamento e associação semântica de formulários -->
+          <p class="campo-busca">
+            <label for="busca-tarefa">Buscar pelo título da tarefa</label>
+            <input type="search" id="busca-tarefa" name="busca">
+          </p>
+
           <fieldset>
-            <legend>Filtros do Quadro</legend>
-            <div>
-              <label for="busca-tarefa">Buscar tarefa:</label>
-              <input type="text" id="busca-tarefa" name="busca">
+            <legend>Filtrar por status</legend>
+            <div class="grupo-opcoes">
+              <input type="radio" id="status-todos" name="status" value="todos" checked>
+              <label for="status-todos">Todos</label>
+              <input type="radio" id="status-a-fazer" name="status" value="a-fazer">
+              <label for="status-a-fazer">A fazer</label>
+              <input type="radio" id="status-em-andamento" name="status" value="em-andamento">
+              <label for="status-em-andamento">Em andamento</label>
+              <input type="radio" id="status-em-revisao" name="status" value="em-revisao">
+              <label for="status-em-revisao">Em revisão</label>
+              <input type="radio" id="status-concluida" name="status" value="concluida">
+              <label for="status-concluida">Concluída</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Filtrar por prioridade</legend>
+            <div class="grupo-opcoes">
+              <input type="radio" id="prioridade-todas" name="prioridade" value="todas" checked>
+              <label for="prioridade-todas">Todas</label>
+              <input type="radio" id="prioridade-baixa" name="prioridade" value="baixa">
+              <label for="prioridade-baixa">Baixa</label>
+              <input type="radio" id="prioridade-media" name="prioridade" value="media">
+              <label for="prioridade-media">Média</label>
+              <input type="radio" id="prioridade-alta" name="prioridade" value="alta">
+              <label for="prioridade-alta">Alta</label>
             </div>
           </fieldset>
         </form>
@@ -31,8 +56,6 @@
 
       <section aria-labelledby="titulo-quadro">
         <h2 id="titulo-quadro">Quadro de tarefas</h2>
-        
-        <!-- Região viva para acessibilidade de atualizações assíncronas -->
         <p data-estado role="status" aria-live="polite"></p>
 
         <div class="quadro-kanban" data-quadro>
@@ -40,17 +63,14 @@
             <h3 id="titulo-a-fazer">A fazer</h3>
             <ul class="lista-tarefas" data-lista-status="a-fazer"></ul>
           </section>
-
           <section class="coluna-status coluna-em-andamento" aria-labelledby="titulo-em-andamento">
             <h3 id="titulo-em-andamento">Em andamento</h3>
             <ul class="lista-tarefas" data-lista-status="em-andamento"></ul>
           </section>
-
           <section class="coluna-status coluna-em-revisao" aria-labelledby="titulo-em-revisao">
             <h3 id="titulo-em-revisao">Em revisão</h3>
             <ul class="lista-tarefas" data-lista-status="em-revisao"></ul>
           </section>
-
           <section class="coluna-status coluna-concluida" aria-labelledby="titulo-concluida">
             <h3 id="titulo-concluida">Concluída</h3>
             <ul class="lista-tarefas" data-lista-status="concluida"></ul>

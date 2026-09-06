@@ -1,64 +1,92 @@
-export function renderizarEstado(estado, elementoStatus, mensagem = "") {
-  const mensagens = {
-    carregando: "Carregando tarefas...",
-    vazio: "Nenhuma tarefa encontrada.",
-    sucesso: "Tarefas carregadas com sucesso.",
-    erro: `Erro ao carregar o quadro: ${mensagem}`
-  };
-  
-  elementoStatus.textContent = mensagens[estado];
+const nomesDasPrioridades = {
+  baixa: "Baixa",
+  media: "Média",
+  alta: "Alta"
+};
+
+function criarParagrafo(rotulo, valor, classe = "") {
+  const paragrafo = document.createElement("p");
+  if (classe) paragrafo.className = classe;
+
+  const destaque = document.createElement("strong");
+  destaque.textContent = `${rotulo}: `;
+  paragrafo.append(destaque, valor);
+
+  return paragrafo;
+}
+
+export function criarCartao(tarefa) {
+  const item = document.createElement("li");
+  const cartao = document.createElement("article");
+  cartao.className = "cartao";
+  cartao.dataset.tarefaId = tarefa.id;
+
+  const cabecalho = document.createElement("div");
+  cabecalho.className = "cabecalho-cartao";
+
+  const titulo = document.createElement("h4");
+  titulo.textContent = tarefa.titulo;
+
+  const prioridade = document.createElement("p");
+  prioridade.className = `prioridade prioridade-${tarefa.prioridade}`;
+  prioridade.textContent = nomesDasPrioridades[tarefa.prioridade] ?? tarefa.prioridade;
+
+  cabecalho.append(titulo, prioridade);
+
+  const projeto = criarParagrafo("Projeto", tarefa.projeto);
+  const responsavel = criarParagrafo("Responsável", tarefa.responsavel);
+  const prazo = criarParagrafo("Prazo", "", "prazo");
+  const data = document.createElement("time");
+  data.dateTime = tarefa.prazo;
+  data.textContent = new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC" })
+    .format(new Date(`${tarefa.prazo}T00:00:00Z`));
+  prazo.append(data);
+
+  const botao = document.createElement("button");
+  botao.className = "btn-detalhes";
+  botao.type = "button";
+  botao.dataset.acao = "ver-detalhes";
+  const textoDoBotao = document.createElement("span");
+  textoDoBotao.textContent = "Ver detalhes";
+  botao.append(textoDoBotao);
+
+  cartao.append(cabecalho, projeto, responsavel, prazo, botao);
+  item.append(cartao);
+  return item;
 }
 
 export function renderizarTarefas(tarefas, quadro) {
-  const listas = {
-    "a-fazer": [],
-    "em-andamento": [],
-    "em-revisao": [],
-    "concluida": []
-  };
+  const listas = quadro.querySelectorAll("[data-lista-status]");
 
-  // Separação de tarefas e criação de nós segura
-  tarefas.forEach(tarefa => {
-    const li = document.createElement("li");
-    
-    const titulo = document.createElement("h4");
-    titulo.textContent = tarefa.titulo;
-    
-    const responsavel = document.createElement("p");
-    responsavel.textContent = tarefa.responsavel;
-    
-    const btnDetalhes = document.createElement("button");
-    btnDetalhes.textContent = "Ver detalhes";
-    btnDetalhes.classList.add("btn-detalhes");
-    
-    // Armazena dados de identificação usando dataset para resgate no evento
-    btnDetalhes.dataset.idTarefa = tarefa.id; 
-    
-    li.append(titulo, responsavel, btnDetalhes);
-    
-    if(listas[tarefa.status]) {
-      listas[tarefa.status].push(li);
+  listas.forEach((lista) => {
+    const status = lista.dataset.listaStatus;
+    const cartoes = tarefas
+      .filter((tarefa) => tarefa.status === status)
+      .map(criarCartao);
+
+    if (cartoes.length === 0) {
+      const itemVazio = document.createElement("li");
+      itemVazio.className = "coluna-vazia";
+      itemVazio.textContent = "Nenhuma tarefa neste status.";
+      lista.replaceChildren(itemVazio);
+      return;
     }
+
+    lista.replaceChildren(...cartoes);
   });
-
-  // Atualização eficiente do DOM, sem duplicar renderização
-  for (const status in listas) {
-    const ul = quadro.querySelector(`[data-lista-status="${status}"]`);
-    if (ul) {
-      ul.replaceChildren(...listas[status]); 
-    }
-  }
 }
 
-export function instalarEventosDoQuadro(quadro) {
-  // Delegação de eventos no elemento ancestral estável
-  quadro.addEventListener("click", (event) => {
-    // Identifica se o clique se originou de um botão de detalhes
-    const botaoClicado = event.target.closest(".btn-detalhes");
-    
-    if (botaoClicado) {
-      const id = botaoClicado.dataset.idTarefa;
-      console.log(`Abrindo detalhes da tarefa ID: ${id}`);
-    }
+export function instalarEventosDoQuadro(quadro, tarefas) {
+  quadro.addEventListener("click", (evento) => {
+    if (!(evento.target instanceof Element)) return;
+
+    const botao = evento.target.closest('button[data-acao="ver-detalhes"]');
+    if (!botao || !quadro.contains(botao)) return;
+
+    const cartao = botao.closest("[data-tarefa-id]");
+    const tarefa = tarefas.find((item) => item.id === cartao?.dataset.tarefaId);
+    if (!tarefa) return;
+
+    console.log("Detalhes da tarefa:", tarefa);
   });
 }
