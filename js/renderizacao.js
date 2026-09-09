@@ -55,7 +55,8 @@ export function criarCartao(tarefa) {
   return item;
 }
 
-export function renderizarTarefas(tarefas, quadro) {
+export function renderizarTarefas(tarefas, quadro = document.querySelector("[data-quadro]")) {
+  if (!quadro) return;
   const listas = quadro.querySelectorAll("[data-lista-status]");
 
   listas.forEach((lista) => {
@@ -76,7 +77,35 @@ export function renderizarTarefas(tarefas, quadro) {
   });
 }
 
-export function instalarEventosDoQuadro(quadro, tarefas) {
+export function renderizarResumo(visiveisCount, totalTarefas, estado, elementoEstado = document.querySelector("[data-estado]")) {
+  if (!elementoEstado) return;
+
+  if (estado.carregamento === "carregando") {
+    elementoEstado.textContent = "Carregando tarefas...";
+    return;
+  }
+
+  if (estado.carregamento === "erro") {
+    elementoEstado.textContent = estado.erro
+      ? `Erro: ${estado.erro}. Verifique os dados e recarregue a página.`
+      : "Falha ao carregar as tarefas. Recarregue a página.";
+    return;
+  }
+
+  if (totalTarefas === 0) {
+    elementoEstado.textContent = "Nenhuma tarefa foi cadastrada.";
+    return;
+  }
+
+  if (visiveisCount === 0) {
+    elementoEstado.textContent = "Nenhuma tarefa encontrada. Altere ou limpe os critérios.";
+    return;
+  }
+
+  elementoEstado.textContent = `${visiveisCount} de ${totalTarefas} tarefas`;
+}
+
+export function instalarEventosDoQuadro(quadro, tarefasOuGetter) {
   quadro.addEventListener("click", (evento) => {
     if (!(evento.target instanceof Element)) return;
 
@@ -84,7 +113,8 @@ export function instalarEventosDoQuadro(quadro, tarefas) {
     if (!botao || !quadro.contains(botao)) return;
 
     const cartao = botao.closest("[data-tarefa-id]");
-    const tarefa = tarefas.find((item) => item.id === cartao?.dataset.tarefaId);
+    const tarefas = typeof tarefasOuGetter === "function" ? tarefasOuGetter() : tarefasOuGetter;
+    const tarefa = tarefas?.find((item) => item.id === cartao?.dataset.tarefaId);
     if (!tarefa) return;
 
     console.log("Detalhes da tarefa:", tarefa);
