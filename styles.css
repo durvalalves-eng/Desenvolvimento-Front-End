@@ -92,16 +92,19 @@ form {
   background-color: var(--cor-superficie);
 }
 
-.campo-busca {
+.campo-busca,
+.campo-ordenacao {
   margin: 0;
 }
 
 .campo-busca label,
+.campo-ordenacao label,
 legend {
   font-weight: 700;
 }
 
-input[type="search"] {
+input[type="search"],
+select {
   display: block;
   width: 100%;
   min-height: 2.75rem;
@@ -112,6 +115,36 @@ input[type="search"] {
   color: var(--cor-texto);
   background-color: var(--cor-superficie);
   font: inherit;
+}
+
+select {
+  cursor: pointer;
+}
+
+.campo-acoes {
+  display: flex;
+  align-items: flex-end;
+}
+
+.btn-limpar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--espaco-1) var(--espaco-2);
+  border: 0.0625rem solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-limpar:hover {
+  background-color: var(--cor-borda);
 }
 
 fieldset {

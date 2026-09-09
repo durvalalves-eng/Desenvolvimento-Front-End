@@ -16,7 +16,7 @@
     <main>
       <section aria-labelledby="titulo-filtros">
         <h2 id="titulo-filtros">Busca e filtros</h2>
-        <form>
+        <form id="form-filtros">
           <p class="campo-busca">
             <label for="busca-tarefa">Buscar pelo título da tarefa</label>
             <input type="search" id="busca-tarefa" name="busca">
@@ -51,6 +51,19 @@
               <label for="prioridade-alta">Alta</label>
             </div>
           </fieldset>
+
+          <p class="campo-ordenacao">
+            <label for="ordenacao-tarefas">Ordenar por prazo</label>
+            <select id="ordenacao-tarefas" name="ordenacao">
+              <option value="prazo-asc" selected>Prazo (mais próximo)</option>
+              <option value="prazo-desc">Prazo (mais distante)</option>
+              <option value="padrao">Ordem original</option>
+            </select>
+          </p>
+
+          <div class="campo-acoes">
+            <button type="button" id="btn-limpar-filtros" class="btn-limpar">Limpar filtros</button>
+          </div>
         </form>
       </section>
 
