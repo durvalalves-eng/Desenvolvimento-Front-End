@@ -1,3 +1,12 @@
+export async function carregarTarefas(caminho = "./dados.json") {
+  const resposta = await fetch(caminho);
+  if (!resposta.ok) {
+    throw new Error(`Erro ao carregar dados: ${resposta.status} ${resposta.statusText}`);
+  }
+  const dados = await resposta.json();
+  return Array.isArray(dados) ? dados : (dados.tarefas ?? []);
+}
+
 export const tarefas = [
   {
     id: "t1",
