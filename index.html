@@ -3,97 +3,153 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quadro Acadêmico — Gerenciador de tarefas</title>
-    <link rel="stylesheet" href="styles.css">
-    <script type="module" src="js/app.js"></script>
+    <title>C:\SYSTEM\BOARD_V2.EXE</title>
+    
+    <link rel="stylesheet" href="styles.css?v=4">
+    <script type="module" src="js/app.js?v=3"></script>
   </head>
   <body>
-    <header>
-      <h1>Quadro Acadêmico</h1>
-      <p>Gerenciador de tarefas de projetos acadêmicos</p>
-    </header>
+    <!-- CRT Scanline Overlay -->
+    <div class="crt-overlay" aria-hidden="true"></div>
 
-    <main>
-      <section aria-labelledby="titulo-filtros">
-        <h2 id="titulo-filtros">Busca e filtros</h2>
-        <form id="form-filtros">
-          <p class="campo-busca">
-            <label for="busca-tarefa">Buscar pelo título da tarefa</label>
-            <input type="search" id="busca-tarefa" name="busca">
-          </p>
-
-          <fieldset>
-            <legend>Filtrar por status</legend>
-            <div class="grupo-opcoes">
-              <input type="radio" id="status-todos" name="status" value="todos" checked>
-              <label for="status-todos">Todos</label>
-              <input type="radio" id="status-a-fazer" name="status" value="a-fazer">
-              <label for="status-a-fazer">A fazer</label>
-              <input type="radio" id="status-em-andamento" name="status" value="em-andamento">
-              <label for="status-em-andamento">Em andamento</label>
-              <input type="radio" id="status-em-revisao" name="status" value="em-revisao">
-              <label for="status-em-revisao">Em revisão</label>
-              <input type="radio" id="status-concluida" name="status" value="concluida">
-              <label for="status-concluida">Concluída</label>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend>Filtrar por prioridade</legend>
-            <div class="grupo-opcoes">
-              <input type="radio" id="prioridade-todas" name="prioridade" value="todas" checked>
-              <label for="prioridade-todas">Todas</label>
-              <input type="radio" id="prioridade-baixa" name="prioridade" value="baixa">
-              <label for="prioridade-baixa">Baixa</label>
-              <input type="radio" id="prioridade-media" name="prioridade" value="media">
-              <label for="prioridade-media">Média</label>
-              <input type="radio" id="prioridade-alta" name="prioridade" value="alta">
-              <label for="prioridade-alta">Alta</label>
-            </div>
-          </fieldset>
-
-          <p class="campo-ordenacao">
-            <label for="ordenacao-tarefas">Ordenar por prazo</label>
-            <select id="ordenacao-tarefas" name="ordenacao">
-              <option value="prazo-asc" selected>Prazo (mais próximo)</option>
-              <option value="prazo-desc">Prazo (mais distante)</option>
-              <option value="padrao">Ordem original</option>
-            </select>
-          </p>
-
-          <div class="campo-acoes">
-            <button type="button" id="btn-limpar-filtros" class="btn-limpar">Limpar filtros</button>
-          </div>
-        </form>
-      </section>
-
-      <section aria-labelledby="titulo-quadro">
-        <h2 id="titulo-quadro">Quadro de tarefas</h2>
-        <p data-estado role="status" aria-live="polite"></p>
-
-        <div class="quadro-kanban" data-quadro>
-          <section class="coluna-status coluna-a-fazer" aria-labelledby="titulo-a-fazer">
-            <h3 id="titulo-a-fazer">A fazer</h3>
-            <ul class="lista-tarefas" data-lista-status="a-fazer"></ul>
-          </section>
-          <section class="coluna-status coluna-em-andamento" aria-labelledby="titulo-em-andamento">
-            <h3 id="titulo-em-andamento">Em andamento</h3>
-            <ul class="lista-tarefas" data-lista-status="em-andamento"></ul>
-          </section>
-          <section class="coluna-status coluna-em-revisao" aria-labelledby="titulo-em-revisao">
-            <h3 id="titulo-em-revisao">Em revisão</h3>
-            <ul class="lista-tarefas" data-lista-status="em-revisao"></ul>
-          </section>
-          <section class="coluna-status coluna-concluida" aria-labelledby="titulo-concluida">
-            <h3 id="titulo-concluida">Concluída</h3>
-            <ul class="lista-tarefas" data-lista-status="concluida"></ul>
-          </section>
+    <main class="window-container">
+      <!-- Title Bar -->
+      <header class="title-bar">
+        <div class="title-bar-icon">■</div>
+        <div class="title-bar-text">C:\SYSTEM\BOARD_V2.EXE</div>
+        <div class="title-bar-controls">
+          <button type="button" aria-label="Minimizar" class="win-btn">_</button>
+          <button type="button" aria-label="Maximizar" class="win-btn">□</button>
+          <button type="button" aria-label="Fechar" class="win-btn win-btn-close">X</button>
         </div>
-      </section>
-    </main>
+      </header>
 
-    <footer>
-      <p>Durval Alves — Desenvolvimento Frontend — 2026.2</p>
-    </footer>
+      <!-- Top Menu Bar -->
+      <nav class="menu-bar" aria-label="Menu principal">
+        <div class="menu-item">
+          <button type="button" class="menu-trigger">Arquivo</button>
+          <ul class="menu-dropdown">
+            <li><button type="button">Novo Projeto...</button></li>
+            <li><button type="button">Abrir...</button></li>
+            <li><button type="button">Salvar</button></li>
+            <li class="menu-separator"></li>
+            <li><button type="button">Exportar CSV...</button></li>
+            <li class="menu-separator"></li>
+            <li><button type="button">Sair</button></li>
+          </ul>
+        </div>
+        <div class="menu-item">
+          <button type="button" class="menu-trigger">Editar</button>
+          <ul class="menu-dropdown">
+            <li><button type="button">Desfazer      Ctrl+Z</button></li>
+            <li><button type="button">Refazer       Ctrl+Y</button></li>
+            <li class="menu-separator"></li>
+            <li><button type="button">Recortar      Ctrl+X</button></li>
+            <li><button type="button">Copiar        Ctrl+C</button></li>
+            <li><button type="button">Colar         Ctrl+V</button></li>
+          </ul>
+        </div>
+        <div class="menu-item">
+          <button type="button" class="menu-trigger">Exibir</button>
+          <ul class="menu-dropdown">
+            <li><button type="button">Gantt Chart</button></li>
+            <li><button type="button">Kanban Board</button></li>
+            <li class="menu-separator"></li>
+            <li><button type="button">Barra de Status</button></li>
+          </ul>
+        </div>
+        <div class="menu-item">
+          <button type="button" class="menu-trigger">Ajuda</button>
+          <ul class="menu-dropdown">
+            <li><button type="button">Tópicos de Ajuda  F1</button></li>
+            <li class="menu-separator"></li>
+            <li><button type="button">Sobre BOARD_V2...</button></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="window-content">
+        <!-- ═══ GANTT SECTION ═══ -->
+        <section id="gantt-section" class="gantt-container" aria-labelledby="gantt-title">
+          <h2 class="sr-only" id="gantt-title">Roadmap</h2>
+          <div class="gantt-grid">
+            <div class="gantt-header">
+              <div class="gantt-col-title">TAREFA</div>
+              <div class="gantt-col">JAN</div>
+              <div class="gantt-col">FEV</div>
+              <div class="gantt-col">MAR</div>
+              <div class="gantt-col">ABR</div>
+              <div class="gantt-col">MAI</div>
+              <div class="gantt-col">JUN</div>
+              <div class="gantt-col">JUL</div>
+              <div class="gantt-col">AGO</div>
+              <div class="gantt-col">SET</div>
+              <div class="gantt-col">OUT</div>
+              <div class="gantt-col">NOV</div>
+              <div class="gantt-col">DEZ</div>
+            </div>
+            <div class="gantt-body" id="gantt-body"></div>
+          </div>
+        </section>
+
+        <!-- ═══ CONTROL TOOLBAR ═══ -->
+        <section class="toolbar" aria-label="Controles">
+          <button type="button" id="btn-toggle-gantt" class="btn-3d">[-] RECOLHER GANTT</button>
+          <div class="toolbar-divider"></div>
+          
+          <form id="form-filtros" class="radio-filters">
+            <span class="filter-label">FILTRO:</span>
+            <input type="radio" id="filter-todos" name="filter-type" value="todos" checked>
+            <label for="filter-todos" class="btn-3d btn-radio">TODOS</label>
+            
+            <input type="radio" id="filter-art" name="filter-type" value="art">
+            <label for="filter-art" class="btn-3d btn-radio">ART</label>
+
+            <input type="radio" id="filter-dev" name="filter-type" value="dev">
+            <label for="filter-dev" class="btn-3d btn-radio">DEV</label>
+            
+            <div class="toolbar-divider"></div>
+            <span class="filter-label">BUSCA:</span>
+            <input type="text" id="busca-tarefa" class="input-3d" placeholder=">_">
+            <button type="button" id="btn-limpar-filtros" class="btn-3d">LIMPAR</button>
+          </form>
+          <p data-estado role="status" aria-live="polite" class="status-text"></p>
+        </section>
+
+        <!-- ═══ KANBAN BOARD (5 COLUMNS) ═══ -->
+        <section class="kanban-section" aria-labelledby="kanban-title">
+          <h2 class="sr-only" id="kanban-title">Quadro Kanban</h2>
+          <div class="quadro-kanban" data-quadro>
+            <section class="coluna-status coluna-a-fazer" aria-labelledby="titulo-a-fazer">
+              <h3 id="titulo-a-fazer" class="coluna-header header-a-fazer">A FAZER</h3>
+              <ul class="lista-tarefas" data-lista-status="a-fazer"></ul>
+            </section>
+            <section class="coluna-status coluna-analise" aria-labelledby="titulo-analise">
+              <h3 id="titulo-analise" class="coluna-header header-analise">ANÁLISE</h3>
+              <ul class="lista-tarefas" data-lista-status="analise"></ul>
+            </section>
+            <section class="coluna-status coluna-desenvolvimento" aria-labelledby="titulo-desenvolvimento">
+              <h3 id="titulo-desenvolvimento" class="coluna-header header-desenvolvimento">DESENVOLVIMENTO</h3>
+              <ul class="lista-tarefas" data-lista-status="desenvolvimento"></ul>
+            </section>
+            <section class="coluna-status coluna-testes" aria-labelledby="titulo-testes">
+              <h3 id="titulo-testes" class="coluna-header header-testes">TESTES</h3>
+              <ul class="lista-tarefas" data-lista-status="testes"></ul>
+            </section>
+            <section class="coluna-status coluna-finalizado" aria-labelledby="titulo-finalizado">
+              <h3 id="titulo-finalizado" class="coluna-header header-finalizado">FINALIZADO</h3>
+              <ul class="lista-tarefas" data-lista-status="finalizado"></ul>
+            </section>
+          </div>
+        </section>
+      </div>
+
+      <!-- Status Bar -->
+      <footer class="status-bar">
+        <span class="status-bar-cell">BOARD_V2.EXE</span>
+        <span class="status-bar-cell">Durval Alves — 2026</span>
+        <span class="status-bar-cell" id="clock-display">00:00</span>
+      </footer>
+    </main>
   </body>
 </html>

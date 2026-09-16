@@ -3,82 +3,400 @@
     {
       "id": "t1",
       "projeto": "Quadro Acadêmico",
-      "titulo": "Garantir navegação completa por teclado em todos os controles",
+      "titulo": "Garantir navegação por teclado",
       "descricao": "Verificar a ordem do foco e os rótulos dos filtros.",
       "status": "a-fazer",
       "prioridade": "alta",
+      "tipo": "dev",
       "responsavel": "Durval Alves",
-      "prazo": "2026-09-10"
+      "prazo": "2026-09-10",
+      "subtarefas": [
+        "Mapear tab order",
+        "Testar screen reader",
+        "Validar ARIA labels"
+      ]
     },
     {
       "id": "t2",
       "projeto": "Documentação",
-      "titulo": "Revisar instruções de execução do projeto",
+      "titulo": "Revisar instruções do projeto",
       "descricao": "Atualizar o documento com a estrutura atual dos módulos.",
       "status": "a-fazer",
       "prioridade": "baixa",
+      "tipo": "art",
       "responsavel": "Equipe Frontend",
-      "prazo": "2026-09-14"
+      "prazo": "2026-09-14",
+      "subtarefas": [
+        "Revisar README",
+        "Atualizar diagramas"
+      ]
     },
     {
       "id": "t3",
       "projeto": "Quadro Acadêmico",
-      "titulo": "Implementar cartões a partir do array de tarefas",
+      "titulo": "Implementar cartões via DOM",
       "descricao": "Criar elementos semânticos usando a API DOM.",
-      "status": "em-andamento",
+      "status": "desenvolvimento",
       "prioridade": "alta",
+      "tipo": "dev",
       "responsavel": "Durval Alves",
-      "prazo": "2026-09-08"
+      "prazo": "2026-09-08",
+      "subtarefas": [
+        "Criar template",
+        "Renderizar lista",
+        "Adicionar eventos"
+      ]
     },
     {
       "id": "t4",
       "projeto": "Interface responsiva",
-      "titulo": "Ajustar o quadro para telas estreitas",
-      "descricao": "Confirmar que não existe rolagem horizontal em 320 px.",
-      "status": "em-andamento",
+      "titulo": "Ajustar quadro para telas estreitas",
+      "descricao": "Confirmar que não existe rolagem horizontal em 320px.",
+      "status": "analise",
       "prioridade": "media",
+      "tipo": "art",
       "responsavel": "Equipe Frontend",
-      "prazo": "2026-09-09"
+      "prazo": "2026-09-09",
+      "subtarefas": [
+        "Breakpoints mobile",
+        "Teste em 320px",
+        "Validar grid"
+      ]
     },
     {
       "id": "t5",
       "projeto": "Acessibilidade",
       "titulo": "Testar contraste e indicador de foco",
       "descricao": "Conferir os pares de cores e navegar somente com Tab.",
-      "status": "em-revisao",
+      "status": "testes",
       "prioridade": "media",
+      "tipo": "dev",
       "responsavel": "Durval Alves",
-      "prazo": "2026-09-11"
+      "prazo": "2026-09-11",
+      "subtarefas": [
+        "Rodar Lighthouse",
+        "Verificar contraste WCAG",
+        "Tab navigation"
+      ]
     },
     {
       "id": "t6",
       "projeto": "Estrutura HTML",
       "titulo": "Definir regiões e hierarquia de cabeçalhos",
       "descricao": "Organizar landmarks, seções e títulos sem pular níveis.",
-      "status": "concluida",
+      "status": "finalizado",
       "prioridade": "alta",
+      "tipo": "dev",
       "responsavel": "Durval Alves",
-      "prazo": "2026-09-05"
+      "prazo": "2026-09-05",
+      "subtarefas": [
+        "Criar landmarks",
+        "Definir headings",
+        "Validar com W3C"
+      ]
     },
     {
       "id": "t7",
       "projeto": "Sistema visual",
-      "titulo": "Criar propriedades personalizadas de cores e espaçamento",
+      "titulo": "Criar custom properties de cores",
       "descricao": "Centralizar os valores reutilizados na raiz do CSS.",
-      "status": "concluida",
+      "status": "finalizado",
       "prioridade": "baixa",
+      "tipo": "art",
       "responsavel": "Equipe Frontend",
-      "prazo": "2026-09-04"
+      "prazo": "2026-09-04",
+      "subtarefas": [
+        "Definir paleta",
+        "Criar variáveis CSS"
+      ]
     },
     {
       "id": "t8",
       "projeto": "Layout",
-      "titulo": "Combinar Grid no quadro e Flexbox nas colunas",
+      "titulo": "Combinar Grid no quadro e Flexbox",
       "descricao": "Usar cada modelo de layout conforme sua dimensionalidade.",
-      "status": "em-revisao",
+      "status": "testes",
       "prioridade": "media",
+      "tipo": "dev",
       "responsavel": "Durval Alves",
-      "prazo": "2026-09-12"
+      "prazo": "2026-09-12",
+      "subtarefas": [
+        "Grid para quadro",
+        "Flex para colunas",
+        "Teste cross-browser"
+      ]
+    },
+    {
+      "id": "t9",
+      "projeto": "Identidade Retrô",
+      "titulo": "Criar conjunto de ícones pixel art 16x16",
+      "descricao": "Desenhar cursores e ícone .exe para a barra de título estilo Win95.",
+      "status": "a-fazer",
+      "prioridade": "media",
+      "tipo": "art",
+      "responsavel": "Equipe Frontend",
+      "prazo": "2026-09-18",
+      "subtarefas": [
+        "Exportar ícone .ico",
+        "Criar spritesheet",
+        "Mapear cursores retrô"
+      ]
+    },
+    {
+      "id": "t10",
+      "projeto": "Sistema visual",
+      "titulo": "Aplicar efeito Flip 3D no hover dos cards",
+      "descricao": "Implementar transform: rotateY usando preserve-3d sem JavaScript.",
+      "status": "analise",
+      "prioridade": "alta",
+      "tipo": "dev",
+      "responsavel": "Durval Alves",
+      "prazo": "2026-09-15",
+      "subtarefas": [
+        "Criar estrutura de card-inner",
+        "Ajustar perspective",
+        "Adicionar backface-visibility"
+      ]
+    },
+    {
+      "id": "t11",
+      "projeto": "Layout",
+      "titulo": "Construir timeline expansível do Gantt",
+      "descricao": "Criar controle de exibição do Gantt usando truque do checkbox visível/invisível.",
+      "status": "desenvolvimento",
+      "prioridade": "alta",
+      "tipo": "dev",
+      "responsavel": "Durval Alves",
+      "prazo": "2026-09-16",
+      "subtarefas": [
+        "Mapear meses JAN-DEZ",
+        "Ajustar max-height transition",
+        "Estilizar botões de controle"
+      ]
+    },
+    {
+      "id": "t12",
+      "projeto": "Acessibilidade",
+      "titulo": "Homologar atalhos Alt + Tecla no menu",
+      "descricao": "Simular sublinhados para teclas de acesso rápido clássicas do Windows.",
+      "status": "analise",
+      "prioridade": "baixa",
+      "tipo": "dev",
+      "responsavel": "Durval Alves",
+      "prazo": "2026-09-20",
+      "subtarefas": [
+        "Mapear elementos <u>",
+        "Validar sintaxe de acesso",
+        "Documentar atalhos"
+      ]
+    },
+    {
+      "id": "t13",
+      "projeto": "Identidade Retrô",
+      "titulo": "Refinar paleta EGA/VGA dos cabeçalhos",
+      "descricao": "Atualizar os tons das 5 colunas para manter o contraste retrô autêntico.",
+      "status": "testes",
+      "prioridade": "media",
+      "tipo": "art",
+      "responsavel": "Equipe Frontend",
+      "prazo": "2026-09-17",
+      "subtarefas": [
+        "Testar hexadecimal das 5 abas",
+        "Verificar legibilidade do branco",
+        "Ajustar bordas biseladas"
+      ]
+    },
+    {
+      "id": "t14",
+      "projeto": "Quadro Acadêmico",
+      "titulo": "Implementar simulador de armazenamento LocalStorage",
+      "descricao": "Criar persistência local simulada para o disquete A: do menu.",
+      "status": "desenvolvimento",
+      "prioridade": "media",
+      "tipo": "dev",
+      "responsavel": "Durval Alves",
+      "prazo": "2026-09-19",
+      "subtarefas": [
+        "Serializar dados do Kanban",
+        "Criar handler de salvamento",
+        "Testar restauração da sessão"
+      ]
+    },
+    {
+      "id": "t15",
+      "projeto": "Interface responsiva",
+      "titulo": "Otimizar menu dropdown para telas touch",
+      "descricao": "Garantir que os estados :hover e :focus funcionem fluidamente em navegadores mobile.",
+      "status": "a-fazer",
+      "prioridade": "baixa",
+      "tipo": "art",
+      "responsavel": "Equipe Frontend",
+      "prazo": "2026-09-22",
+      "subtarefas": [
+        "Testar evento de toque",
+        "Ajustar padding dos links",
+        "Validar z-index sobre o Gantt"
+      ]
+    },
+    {
+      "id": "t16",
+      "projeto": "Identidade Retrô",
+      "titulo": "Adicionar áudio Chiptone de clique",
+      "descricao": "Inserir efeitos sonoros 8-bit sintetizados ao clicar nos botões do menu.",
+      "status": "a-fazer",
+      "prioridade": "baixa",
+      "tipo": "art",
+      "responsavel": "Equipe Frontend",
+      "prazo": "2026-09-25",
+      "subtarefas": [
+        "Criar arquivos .wav pequenos",
+        "Mapear evento de áudio",
+        "Testar em navegadores antigos"
+      ]
+    },
+    {
+      "id": "t17",
+      "projeto": "Acessibilidade",
+      "titulo": "Validar suporte a modo Alto Contraste",
+      "descricao": "Garantir que os cartões permaneçam visíveis sob configurações de contraste nativas do SO.",
+      "status": "analise",
+      "prioridade": "alta",
+      "tipo": "dev",
+      "responsavel": "Durval Alves",
+      "prazo": "2026-09-21",
+      "subtarefas": [
+        "Mapear media query forced-colors",
+        "Ajustar bordas de contraste",
+        "Validar leitura de texto"
+      ]
+    },
+    {
+      "id": "t18",
+      "projeto": "Layout",
+      "titulo": "Criar efeito de arrastar nativo HTML5",
+      "descricao": "Configurar os atributos draggable nos cards para permitir realocação entre colunas.",
+      "status": "desenvolvimento",
+      "prioridade": "alta",
+      "tipo": "dev",
+      "responsavel": "Durval Alves",
+      "prazo": "2026-09-23",
+      "subtarefas": [
+        "Adicionar draggable=true",
+        "Estilizar cursor: grabbing",
+        "Mapear eventos dragstart e drop"
+      ]
+    },
+    {
+      "id": "t19",
+      "projeto": "Documentação",
+      "titulo": "Escrever guia de atalhos em arquivo TXT",
+      "descricao": "Gerar documentação em formato Notepad retrô para download dentro da aplicação.",
+      "status": "testes",
+      "prioridade": "baixa",
+      "tipo": "art",
+      "responsavel": "Equipe Frontend",
+      "prazo": "2026-09-24",
+      "subtarefas": [
+        "Formatar texto em Courier",
+        "Adicionar link de download",
+        "Verificar encode UTF-8"
+      ]
+    },
+    {
+      "id": "t20",
+      "projeto": "Estrutura HTML",
+      "titulo": "Adicionar rodapé com StatusBar clássica",
+      "descricao": "Criar a barra inferior do Windows com contadores de tarefas e indicador de status.",
+      "status": "finalizado",
+      "prioridade": "media",
+      "tipo": "dev",
+      "responsavel": "Durval Alves",
+      "prazo": "2026-09-06",
+      "subtarefas": [
+        "Criar div .statusbar",
+        "Inserir bordas inset 3D",
+        "Renderizar contadores V/T"
+      ]
+    },
+    {
+      "id": "t21",
+      "projeto": "Sistema visual",
+      "titulo": "Implementar overlay de filtro CRT/Scanlines",
+      "descricao": "Adicionar camada superior de ruído visual sutil para simular monitores de tubo antigos.",
+      "status": "finalizado",
+      "prioridade": "baixa",
+      "tipo": "art",
+      "responsavel": "Equipe Frontend",
+      "prazo": "2026-09-03",
+      "subtarefas": [
+        "Criar SVG de linhas verticais",
+        "Aplicar pointer-events: none",
+        "Ajustar opacidade em 5%"
+      ]
+    },
+    {
+      "id": "t22",
+      "projeto": "Quadro Acadêmico",
+      "titulo": "Otimizar tempo de renderização do Gantt",
+      "descricao": "Reduzir o reflow do navegador ao expandir e recolher a timeline de 12 meses.",
+      "status": "desenvolvimento",
+      "prioridade": "media",
+      "tipo": "dev",
+      "responsavel": "Durval Alves",
+      "prazo": "2026-09-26",
+      "subtarefas": [
+        "Aplicar will-change em CSS",
+        "Testar FPS da animação",
+        "Remover transições redundantes"
+      ]
+    },
+    {
+      "id": "t23",
+      "projeto": "Interface responsiva",
+      "titulo": "Implementar rolagem customizada Win95",
+      "descricao": "Estilizar as barras de scroll com setas de pixel art e fundo cinza biselado.",
+      "status": "a-fazer",
+      "prioridade": "media",
+      "tipo": "art",
+      "responsavel": "Equipe Frontend",
+      "prazo": "2026-09-27",
+      "subtarefas": [
+        "Customizar ::-webkit-scrollbar",
+        "Adicionar botões de seta nas extremidades",
+        "Ajustar track biselado"
+      ]
+    },
+    {
+      "id": "t24",
+      "projeto": "Identidade Retrô",
+      "titulo": "Criar caixa de diálogo 'Sobre o Sistema'",
+      "descricao": "Desenhar pop-up modal retrô com informações da versão BOARD_V2.EXE e licença.",
+      "status": "analise",
+      "prioridade": "baixa",
+      "tipo": "art",
+      "responsavel": "Equipe Frontend",
+      "prazo": "2026-09-28",
+      "subtarefas": [
+        "Montar modal em HTML semântico",
+        "Estilizar botão OK centralizado",
+        "Criar ícone de copyright 16x16"
+      ]
+    },
+    {
+      "id": "t25",
+      "projeto": "Documentação",
+      "titulo": "Homologar exportação de relatórios em CSV",
+      "descricao": "Criar script simples para baixar o estado das 25 tarefas em planilha legível.",
+      "status": "testes",
+      "prioridade": "alta",
+      "tipo": "dev",
+      "responsavel": "Durval Alves",
+      "prazo": "2026-09-29",
+      "subtarefas": [
+        "Mapear colunas do JSON",
+        "Gerar string Blob codificada",
+        "Testar download no navegador"
+      ]
     }
   ]
 }
